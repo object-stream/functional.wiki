@@ -1,11 +1,30 @@
+# Why?
+
 While `npm` has thousands of projects dealing with building pipelines out of functions, most of them are far from being practical for simple reasons:
 
-1) Pipelines should handle asynchronous operations &mdash; an I/O of any kind, network access, database requests, writing to files, and so on.
-2) Individual functions should be able to produce multiple values or none at all.
+1) We need pipelines not for adding two numbers, but to handle massive data processing going over data dumps, collecting input from IoT devices, processing databases en masse. It means that pipelines **should handle asynchronous operations** &mdash; an I/O of any kind, network access, database requests, writing to files, and so on.
+2) Individual functions **should be able to produce multiple values** or none at all.
+3) Efficiency (both space and time) is paramount when dealing with huge quantities of data.
 
 Obviously, pipelines made from trivially connected (output-to-input) functions don't cut it. That's why we have streams in spite of their overhead. But recently we got native JavaScript constructs, which can be used for that: [asynchronous generators and `for-await` loops](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for-await...of).
 
-Originally `fun()` was the first generation of functional wrappers, which covered all bases yet predates asynchronous generators. In order to avoid the pitfalls it uses special values:
+An asynchronous generator covers all the bases:
+
+1) It can be asynchronous.
+2) It can produce 0 or more values per input.
+3) It is implemented by the language machinery rather than by some library code.
+
+The problems with it:
+
+* It is relatively recent. For example, it is supported only in Node >= 10. At the time of this writing the oldest supported Node LTS is 6.
+  * Time is on our side!
+* Asynchronous functions are less efficient than regular functions. Generators are less efficient than asynchronous functions. Asynchronous generators less efficent of them all. It would be nice to combine different types of functions.
+  * Over time implementations tend to be optimized.
+  * Using new features we use a nice syntax sugar provided by the language.
+
+# Answer: `fun()`
+
+Originally [fun()](fun) was the first generation of functional wrappers, which covered all bases yet predates asynchronous generators. In order to avoid the pitfalls it uses special values:
 
 * `none` &mdash; this value is returned when we want to indicate that no value was produced by a current function.
 * `final(value)` &mdash; this function returns a specially wrapped value, which is used as a final value for a pipeline. Effectively it skips the rest of functions.
@@ -23,3 +42,13 @@ Obviously, a function can return "normal" values, which will be passed through e
   const f = function* (x) { yield x; yield x + 1; };
   const g = async function* (id) { yield* getChildrenFromDB(id); };
   ```
+
+All other values are passed as is.
+
+`fun()` produces an asynchronous function, which can be used in other `fun()` chains.
+
+# Answer: `gen()`
+
+[gen()](gen) is the second generation of wrappers. It supports everything supported by `fun()`.
+
+Why use it at all? As you can see above a function can produce multiple values (indicated by `many(values)`), but all of them should be in an array &rArr; should fit into memory. What if we want to produce trillions of huge data items? `gen()` doesn't have to keep more than one item in memory so potentially it has no memory size limitations.
