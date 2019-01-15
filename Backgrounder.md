@@ -55,4 +55,6 @@ Why use it at all? As you can see above a function can produce multiple values (
 
 # Answer: streams
 
-While streams are relatively heavy-weight they can be very flexible. `@object-stream/chain` uses streams to build efficient data pipelines and can wrap functions produced by `fun()` and `gen()` with streams. Check it out!
+While streams are relatively heavy-weight they can be very flexible. For example, they can fly several asynchronous operations simultaneously, throttle individual pipes using fancy back-pressure algorithms and even use multiprocessing for splitting the load.
+
+`@object-stream/chain` uses streams to build efficient data pipelines and can wrap functions produced by `fun()` and `gen()` with streams. Check it out!
