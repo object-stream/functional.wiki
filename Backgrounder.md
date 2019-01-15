@@ -32,7 +32,7 @@ Originally [fun()](fun) was the first generation of functional wrappers, which c
 
 Obviously, a function can return "normal" values, which will be passed through except for:
 
-* `then`-able like `Promise` will be resolved before proceeding. Examples:
+* `then`-able like [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) will be resolved before proceeding. Examples:
   ```js
   const f = value => new Promise(resolve => setTimeout(() => resolve(value), 50));
   const g = async id => await getObjectFromDB(id);
