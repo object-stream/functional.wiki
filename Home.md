@@ -1,6 +1,6 @@
 Object-mode streams without a stream overhead using modern JavaScript.
 
-This project allows wrapping a list of (asynchronous) functions and generators into efficient data pipelines and provides useful building blocks for such pipelines.
+This project allows wrapping a list of (asynchronous) functions and generators into efficient data pipelines and provides useful building blocks for such pipelines. Read [the backgrounder](./Backgrounder) to be in the know.
 
 Various functional data processors can be trivially implemented: filters, maps, fold/scan/reducers, and so on.
 
