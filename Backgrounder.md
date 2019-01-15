@@ -52,3 +52,7 @@ All other values are passed as is.
 [gen()](gen) is the second generation of wrappers. It supports everything supported by `fun()`.
 
 Why use it at all? As you can see above a function can produce multiple values (indicated by `many(values)`), but all of them should be in an array &rArr; should fit into memory. What if we want to produce trillions of huge data items? `gen()` doesn't have to keep more than one item in memory so potentially it has no memory size limitations.
+
+# Answer: streams
+
+While streams are relatively heavy-weight they can be very flexible. `@object-stream/chain` uses streams to build efficient data pipelines and can wrap functions produced by `fun()` and `gen()` with streams. Check it out!
