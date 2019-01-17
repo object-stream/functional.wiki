@@ -46,8 +46,7 @@ Obviously, a function can return "normal" values, which will be passed through e
 
 All other values are passed as is.
 
-`fun()` produces an asynchronous function, which can be used in other `fun()` chains.
-For practical reasons it comes in three versions:
+`fun()` produces an asynchronous function. For practical reasons it comes in three versions:
 
 1) `fun(...fns)` &mdash; it can return `none` and `many(values)`, which requires an interpretation.
    * Pro: it can be used recursively as a component inside of other `fun()` or `gen()`.
