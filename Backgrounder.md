@@ -34,7 +34,8 @@ Obviously, a function can return "normal" values, which will be passed through e
 
 * `then`-able like [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) will be resolved before proceeding. Examples:
   ```js
-  const f = value => new Promise(resolve => setTimeout(() => resolve(value), 50));
+  const f = value => new Promise(resolve =>
+                       setTimeout(() => resolve(value), 50));
   const g = async id => await getObjectFromDB(id);
   ```
 * `next`-able supporting [the iterable protocol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#The_iterable_protocol). Examples:
