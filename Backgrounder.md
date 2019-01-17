@@ -47,6 +47,22 @@ Obviously, a function can return "normal" values, which will be passed through e
 All other values are passed as is.
 
 `fun()` produces an asynchronous function, which can be used in other `fun()` chains.
+For practical reasons it comes in three versions:
+
+1) `fun(...fns)` &mdash; it can return `none` and `many(values)`, which requires an interpretation.
+   * Pro: it can be used recursively as a component inside of other `fun()` or `gen()`.
+   * Con: an extra code to interpret the result.
+   * Con: all results are kept in memory.
+2) `fun.asArray(...fns)` &mdash; it always returns an array of values. For example, if a function produced no values, it'll be an empty array.
+   * Pro: a unified way to represent a variable number of results.
+   * Con: all results are kept in memory.
+   * Con: it cannot be used recursively directly.
+3) `fun.collect(collect, fns)` &mdash; it calls a callback function `collect` for every generated result.
+   * Pro: no need to keep all results in memory.
+   * Con: values wrapped in `many(values)` are still in memory.
+   * Con: it cannot be used recursively directly.
+
+If for some reasons those cons are critical to you there is another option. Read on.
 
 # Answer: `gen()`
 
@@ -54,8 +70,10 @@ All other values are passed as is.
 
 Why use it at all? As you can see above a function can produce multiple values (indicated by `many(values)`), but all of them should be in an array &rArr; should fit into memory. What if we want to produce trillions of huge data items? `gen()` doesn't have to keep more than one item in memory so potentially it has no memory size limitations.
 
+A result of `gen()` can be used recursively inside of other `gen()` or `fun()` without any special processing.
+
 # Answer: streams
 
 While streams are relatively heavy-weight they can be very flexible. For example, they can fly several asynchronous operations simultaneously, throttle individual pipes using fancy back-pressure algorithms and even use multiprocessing for splitting the load.
 
-`@object-stream/chain` uses streams to build efficient data pipelines and can wrap functions produced by `fun()` and `gen()` with streams. Check it out!
+`@object-stream/chain` uses streams to build efficient data pipelines and wraps functions produced by `fun()` and `gen()` with streams automatically. Check it out!
