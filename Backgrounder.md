@@ -4,7 +4,7 @@ While `npm` has thousands of projects dealing with building pipelines out of fun
 
 1) We need pipelines not for adding two numbers, but to handle massive data processing going over data dumps, collecting input from IoT devices, processing databases en masse. It means that pipelines **should handle asynchronous operations** &mdash; an I/O of any kind, network access, database requests, writing to files, and so on.
 2) Individual functions **should be able to produce multiple values** or none at all.
-3) Efficiency (both space and time) is paramount when dealing with huge quantities of data.
+3) **Efficiency (both space and time) is paramount** when dealing with huge quantities of data. Even microseconds can add up to hours or more over billions of items.
 
 Obviously, pipelines made from trivially connected (output-to-input) functions don't cut it. That's why we have streams in spite of their overhead. But recently we got native JavaScript constructs, which can be used for that: [asynchronous generators and `for-await` loops](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for-await...of).
 
