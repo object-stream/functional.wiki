@@ -1,0 +1,1 @@
+`reduce` is an alias of [fold](fold).
