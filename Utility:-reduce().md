@@ -1,1 +1,1 @@
-`reduce` is an alias of [fold](Utility:-fold()).
+`reduce` is an alias of [fold](./Utility:-fold()).
