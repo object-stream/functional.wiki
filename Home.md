@@ -10,9 +10,9 @@ Various functional data processors can be trivially implemented: filters, maps, 
   * [gen()](./gen) &mdash; wraps a list of functions as an asynchronous generator function.
   * [fun()](./fun) &mdash; wraps a list of functions as an asynchronous function.
 * Utilities:
-  * [take()](./take), [takeWithSkip()](./takeWithSkip), [takeWhile()](./takeWhile) &mdash; take items from a stream for processing.
-  * [skip()](./skip), [skipWhile()](./skipWhile) &mdash; skip items from a stream.
-  * [fold()](./fold), [scan()](./scan), [reduce()](./reduce) &mdash; combine stream values with an accumulator.
+  * [take()](./Utility:-take()), [takeWithSkip()](./Utility:-takeWithSkip()), [takeWhile()](./Utility:-takeWhile()) &mdash; take items from a stream for processing.
+  * [skip()](./Utility:-skip()), [skipWhile()](./Utility:-skipWhile()) &mdash; skip items from a stream.
+  * [fold()](./Utility:-fold()), [scan()](./Utility:-scan()), [reduce()](./Utility:-reduce()) &mdash; combine stream values with an accumulator.
 
 # Installation
 
@@ -20,4 +20,3 @@ Various functional data processors can be trivially implemented: filters, maps, 
 npm i --save @object-stream/functional
 # or: yarn add @object-stream/functional
 ```
-
