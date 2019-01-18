@@ -17,7 +17,7 @@ An asynchronous generator covers all the bases:
 The problems with it:
 
 * It is relatively recent. For example, it is supported only in Node >= 10. At the time of this writing the oldest supported Node LTS is 6.
-  * Time is on our side!
+  * Yet time is on our side!
 * Asynchronous functions are less efficient than regular functions. Generators are less efficient than asynchronous functions. Asynchronous generators less efficent of them all. It would be nice to combine different types of functions.
   * Over time implementations tend to be optimized.
   * Using new features we use a nice syntax sugar provided by the language.
