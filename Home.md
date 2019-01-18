@@ -7,8 +7,8 @@ Various functional data processors can be trivially implemented: filters, maps, 
 # Documentation
 
 * Main workhorses:
-  * [gen()](./gen) &mdash; wraps a list of functions as an asynchronous generator function.
-  * [fun()](./fun) &mdash; wraps a list of functions as an asynchronous function.
+  * [gen()](./gen()) &mdash; wraps a list of functions as an asynchronous generator function.
+  * [fun()](./fun()) &mdash; wraps a list of functions as an asynchronous function.
 * Utilities:
   * [take()](./Utility:-take()), [takeWithSkip()](./Utility:-takeWithSkip()), [takeWhile()](./Utility:-takeWhile()) &mdash; take items from a stream for processing.
   * [skip()](./Utility:-skip()), [skipWhile()](./Utility:-skipWhile()) &mdash; skip items from a stream.
