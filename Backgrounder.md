@@ -6,7 +6,7 @@ While `npm` has thousands of projects dealing with building pipelines out of fun
 2) Individual functions **should be able to produce multiple values** or even none at all.
 3) **Efficiency (both space and time) is paramount** when dealing with huge quantities of data. Even microseconds can add up to hours or more over billions of items.
 
-Obviously, pipelines made from trivially connected (output-to-input) functions don't cut it. That's why we have streams in spite of their overhead. But recently we got native JavaScript constructs, which can be used for that: [asynchronous generators and `for-await` loops](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for-await...of).
+Obviously, pipelines made from trivially connected (output-to-input) functions don't cut it. That's why we have [streams](https://nodejs.org/api/stream.html) in spite of their overhead. But recently we got native JavaScript constructs, which can be used for that: [asynchronous generators and `for-await` loops](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for-await...of).
 
 An asynchronous generator covers all the bases:
 
