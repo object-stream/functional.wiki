@@ -4,6 +4,19 @@
 
 ## `none`
 
+This constant is returned if a function (usually a regular or an asynchronous function) decided not to return a value. A common case is to use it to implement filter-like functions:
+
+```js
+// filter out all odd values:
+const even = n => n % 2 === 1 ? none : n;
+```
+
+Internally it is defined as a named symbol:
+
+```js
+const none = Symbol.for('object-stream.none');
+```
+
 ## `stop`
 
 ## `final(value)`
