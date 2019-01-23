@@ -11,6 +11,8 @@ This constant is returned if a function (usually a regular or an asynchronous fu
 ```js
 // filter out all odd values:
 const even = n => n % 2 === 1 ? none : n;
+
+const pipe = gen(even);
 ```
 
 Internally it is defined as a named symbol:
@@ -26,6 +28,8 @@ Just like `none` it indicates that no value was produced, but additionally, it r
 ```js
 // take n elements and stop
 const take = n => value => n-- > 0 ? value : stop;
+
+const pipe = gen(take(5));
 ```
 
 Internally it is defined as a named symbol:
