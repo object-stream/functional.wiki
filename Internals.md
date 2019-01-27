@@ -129,10 +129,8 @@ const pipe = gen(flush(sum, flushSum));
 
 # Implementor-facing definitions
 
+## `Stop`
 ## `StreamLike`
-
-
-
 ## `isFinal(value)`
 ## `isMany(values)`
 ## `isFlush(fn)`
