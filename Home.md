@@ -13,6 +13,15 @@ Various functional data processors can be trivially implemented: filters, maps, 
   * [take()](./Utility:-take()), [takeWithSkip()](./Utility:-takeWithSkip()), [takeWhile()](./Utility:-takeWhile()) &mdash; take items from a stream for processing.
   * [skip()](./Utility:-skip()), [skipWhile()](./Utility:-skipWhile()) &mdash; skip items from a stream.
   * [fold()](./Utility:-fold()), [scan()](./Utility:-scan()), [reduce()](./Utility:-reduce()) &mdash; combine stream values with an accumulator.
+* Implementing your own pipelines:
+  * [none](./none) &mdash; produce no value.
+  * [stop](./stop) &mdash; produce no value and stop a pipeline.
+    * used in `take`-like filters.
+  * [final()](./final()) &mdash; produce a final value and skip the rest.
+    * used to implement `Maybe`-like processing.
+  * [many()](./many()) &mdash; produce multiple values at once.
+    * usually not used in generator functions.
+  * [flush()](./flush()) &mdash; used to implement functions with an internal state.
 
 # Installation
 
