@@ -32,6 +32,8 @@ const take = n => value => n-- > 0 ? value : stop;
 const pipe = gen(take(5));
 ```
 
+The taker above can be used with potentially infinite streams.
+
 Internally it is defined as a named symbol:
 
 ```js
