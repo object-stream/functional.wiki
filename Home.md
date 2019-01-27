@@ -18,10 +18,10 @@ Various functional data processors can be trivially implemented: filters, maps, 
   * [stop](./stop) &mdash; produce no value and stop a pipeline.
     * used in `take`-like filters.
   * [final()](./final()) &mdash; produce a final value and skip the rest.
-    * used to implement `Maybe`-like processing.
+    * used to implement [Maybe](https://en.wikipedia.org/wiki/Monad_(functional_programming)#An_example:_Maybe)-like processing.
   * [many()](./many()) &mdash; produce multiple values at once.
     * usually not used in generator functions.
-  * [flush()](./flush()) &mdash; used to implement functions with an internal state.
+  * [flush()](./flush()) &mdash; used to implement functions with an internal state, which should be "flushed" when a stream has ended.
 
 # Installation
 
