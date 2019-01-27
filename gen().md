@@ -58,7 +58,7 @@ Arguments can be any of:
     * Ignores its only argument.
     * When the iterations are finished it immediately runs the flush cycle.
 
-All functions are connected in a pipeline, where a result from one function goes as an argument to the next function. Functions produce values by returning values, while generators yield values.
+All functions are connected in a pipeline, where a result from one function goes as an argument to the next function. Functions produce values by returning values, while generators yield values. If no arguments are supplied, the resulting function is an identity function, which always returns its argument.
 
 If a function wants to:
 
@@ -79,6 +79,8 @@ The resulting function is an asynchronous generator function, which takes a valu
 * If it is called with a special value [none](./none) it means that the processing is finished and we are entering the flush cycle.
   * Every function, which is marked with [flush()](./flush()), will be called with `none`. It can produce results passed down the pipeline.
   * After the flush cycle, no more data processing is allowed.
+
+All resulting functions are automatically marked with [flush()](./flush()) as "flushable".
 
 # `gen.next(value, fns, index)`
 
