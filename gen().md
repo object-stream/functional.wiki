@@ -40,7 +40,7 @@ const pipe = gen([1, 2, 3], x => x * x, x => x + 1);
 # `gen(...fns)`
 
 The function takes arguments, which are usually functions, and chain them together creating a pipe.
-It returns an asynchronous generator function.
+It returns an asynchronous generator function described below.
 
 Arguments can be any of:
 
@@ -48,10 +48,37 @@ Arguments can be any of:
 * [Asynchronous function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function).
   * It could be a regular function that returns [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise).
 * [Generator function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function*).
-  * It could be a regular function that returns [Generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator) conforming the [iterator protocol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#The_iterator_protocol).
-* an asynchronous generator function (see [for await...of](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for-await...of) and [Async iterators and generators](https://jakearchibald.com/2017/async-iterators-and-generators/)).
+  * It could be a regular function that returns [Generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator) conforming to the [iterator protocol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#The_iterator_protocol).
+* Asynchronous generator function (see [for await...of](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for-await...of) and [Async iterators and generators](https://jakearchibald.com/2017/async-iterators-and-generators/)).
   * It could be a regular function that returns an object conforming the asynchronous iterator protocol.
-* the very first argument can be an object that supports the [iterable protocol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#The_iterable_protocol).
+* It could be an instance of `StreamLike`, which is usually produced by [flush()](./flush()).
+* The very first argument can be an object that supports the [iterable protocol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#The_iterable_protocol).
+  * In this case the resulting function:
+    * Can be called only once.
+    * Ignores its only argument.
+    * When the iterations are finished it immediately runs the flush cycle.
+
+All functions are connected in a pipeline, where a result from one function goes as an argument to the next function. Functions produce values by returning values, while generators yield values.
+
+If a function wants to:
+
+* Produce no value: it should return [none](./none) value.
+  * Example: ignore a value.
+  * Generators do not use this feature. They simply don't yield a value.
+* Produce a final value skipping the rest of the pipeline: wrap a value using [final()](./final()).
+  * Example: process a special value, like `null`.
+* Produce many values at once: wrap an array of values using [many()](./many()).
+  * Generators do not use this feature. They simply yield multiple values.
+
+A function can request to be called with a special value [none](./none), when the data processing is finished.
+This feature is used to do final calculations, free buffers, and so on. Typically it is used for functions with an internal state. Alternatively, it is possible to supply two functions: one for a regular processing and the other one for a finalizing. Usually both of them are done with [flush()](./flush()).
+
+The resulting function is an asynchronous generator function, which takes a value and yields zero or more values (see exceptions above):
+
+* If it is called with a regular value, it runs it through the pipeline producing the result.
+* If it is called with a special value [none](./none) it means that the processing is finished and we are entering the flush cycle.
+  * Every function, which is marked with [flush()](./flush()), will be called with `none`. It can produce results passed down the pipeline.
+  * After the flush cycle, no more data processing is allowed.
 
 # `gen.next(value, fns, index)`
 
