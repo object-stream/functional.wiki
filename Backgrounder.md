@@ -27,7 +27,7 @@ The problems with it:
 Originally [fun()](fun) was the first generation of functional wrappers, which covered all bases yet predates asynchronous generators and can be used in Node >= 8 (AWS, I am looking at you!). In order to avoid the pitfalls it uses special values:
 
 * `none` &mdash; this value is returned when we want to indicate that no value was produced by a current function.
-* `final(value)` &mdash; this function returns a specially wrapped value, which is used as a final value for a pipeline. Effectively it skips the rest of functions.
+* `finalValue(value)` &mdash; this function returns a specially wrapped value, which is used as a final value for a pipeline. Effectively it skips the rest of functions.
 * `many(values)` &mdash; this function returns a specially wrapped array of values (0 or more) so multiple values can be returned.
 
 Obviously, a function can return "normal" values, which will be passed through except for:
