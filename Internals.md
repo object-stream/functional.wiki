@@ -76,7 +76,7 @@ Instead of using this function, it is suggested to use a generator function if y
 const pipe = gen(
   async id => await getRecord(id),
   // skip looking up children, if the record was not found
-  record => record === null ? final(null) : record.parentId,
+  record => record === null ? finalValue(null) : record.parentId,
   async parentId => {
     const children = await getChildren(parentId);
     const records = [];
