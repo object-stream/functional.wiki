@@ -51,7 +51,7 @@ Arguments can be any of:
   * It could be a regular function that returns [Generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator) conforming to the [iterator protocol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#The_iterator_protocol).
 * Asynchronous generator function (see [for await...of](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for-await...of) and [Async iterators and generators](https://jakearchibald.com/2017/async-iterators-and-generators/)).
   * It could be a regular function that returns an object conforming the asynchronous iterator protocol.
-* It could be an instance of `StreamLike`, which is usually produced by [flush()](./flush()).
+* It could be a specially marked function, which is usually produced by [flushable()](./flushable()).
 * The very first argument can be an object that supports the [iterable protocol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#The_iterable_protocol).
   * In this case the resulting function:
     * Can be called only once.
