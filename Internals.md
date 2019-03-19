@@ -40,7 +40,7 @@ Internally it is defined as a named symbol:
 const stop = Symbol.for('object-stream.stop');
 ```
 
-## `final(value)`
+## `finalValue(value)`
 
 This function produces a simple wrapper for a value, which indicates that no further processing is required. The rest of the pipeline is ignored and the value is returned as a result. Usually, it is used to process some special values to avoid unnecessary processing:
 
@@ -48,7 +48,7 @@ This function produces a simple wrapper for a value, which indicates that no fur
 const pipe = gen(
   async id => await getRecord(id),
   // skip looking up children, if the record was not found
-  record => record === null ? final(null) : record.parentId,
+  record => record === null ? finalValue(null) : record.parentId,
   async function* (parentId) {
     const children = await getChildren(parentId);
     for (let child of children) {
@@ -64,7 +64,7 @@ Internally it is implemented using a named symbol:
 ```js
 const finalSymbol = Symbol.for('object-stream.final');
 
-const final = value => ({[finalSymbol]: 1, value});
+const finalValue = value => ({[finalSymbol]: 1, value});
 ```
 
 ## `many(values)`
@@ -98,7 +98,7 @@ const manySymbol = Symbol.for('object-stream.many');
 const many = values => ({[manySymbol]: 1, values});
 ```
 
-## `flush(write, flush = null)`
+## `flushable(write, final = null)`
 
 Some functions may have an internal state, which should be flushed when a pipe is finished. One way to implement it as a function, which takes a special value `none` to indicate the final call (normally a function will never be called with `none`). Example:
 
@@ -109,7 +109,7 @@ const sum = init => value => {
   return none;
 };
 
-const pipe = gen(flush(sum(0)));
+const pipe = gen(flushable(sum(0)));
 ```
 
 The function above will consume all numbers not passing through anything and when a pipe has finished it will emit the sum of all numbers.
@@ -124,18 +124,14 @@ const sum = value => {
   return none;
 };
 
-const flushSum = () => acc;
+const finalSum = () => acc;
 
-const pipe = gen(flush(sum, flushSum));
+const pipe = gen(flushable(sum, finalSum));
 ```
 
 # Implementor-facing definitions
 
 ## `Stop`
-## `StreamLike`
-## `isFinal(value)`
+## `isFinalValue(value)`
 ## `isMany(values)`
-## `isFlush(fn)`
-## `markAsFlush(fn)`
-## `isReadOnly(fn)`
-## `markAsReadOnly(fn)`
+## `isFlushable(fn)`
