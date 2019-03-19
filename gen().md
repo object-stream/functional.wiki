@@ -65,22 +65,22 @@ If a function wants to:
 * Produce no value: it should return [none](./none) value.
   * Example: ignore a value.
   * Generators do not use this feature. They simply don't yield a value.
-* Produce a final value skipping the rest of the pipeline: wrap a value using [final()](./final()).
+* Produce a final value skipping the rest of the pipeline: wrap a value using [finalValue()](./finalValue()).
   * Example: process a special value, like `null`.
 * Produce many values at once: wrap an array of values using [many()](./many()).
   * Generators do not use this feature. They simply yield multiple values.
 
 A function can request to be called with a special value [none](./none), when the data processing is finished.
-This feature is used to do final calculations, free buffers, and so on. Typically it is used for functions with an internal state. Alternatively, it is possible to supply two functions: one for a regular processing and the other one for a finalizing. Usually both of them are done with [flush()](./flush()).
+This feature is used to do final calculations, free buffers, and so on. Typically it is used for functions with an internal state. Alternatively, it is possible to supply two functions: one for regular processing and the other one for a finalizing. Usually both of them are done with [flushable()](./flushable()).
 
 The resulting function is an asynchronous generator function, which takes a value and yields zero or more values (see exceptions above):
 
 * If it is called with a regular value, it runs it through the pipeline producing the result.
 * If it is called with a special value [none](./none) it means that the processing is finished and we are entering the flush cycle.
-  * Every function, which is marked with [flush()](./flush()), will be called with `none`. It can produce results passed down the pipeline.
+  * Every function, which is marked with [flushable()](./flushable()), will be called with `none`. It can produce results passed down the pipeline.
   * After the flush cycle, no more data processing is allowed.
 
-All resulting functions are automatically marked with [flush()](./flush()) as "flushable".
+All resulting functions are automatically marked with [flushable()](./flushable()) as "flushable".
 
 # `gen.next(value, fns, index)`
 
