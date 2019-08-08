@@ -24,7 +24,7 @@ The problems with it:
 
 # Answer: `fun()`
 
-Originally [fun()](fun) was the first generation of functional wrappers, which covered all bases yet predates asynchronous generators and can be used in Node >= 8 (AWS, I am looking at you!). In order to avoid the pitfalls it uses special values:
+Originally [fun()](./fun) was the first generation of functional wrappers, which covered all bases yet predates asynchronous generators and can be used in Node >= 8 (AWS, I am looking at you!). In order to avoid the pitfalls it uses special values:
 
 * `none` &mdash; this value is returned when we want to indicate that no value was produced by a current function.
 * `finalValue(value)` &mdash; this function returns a specially wrapped value, which is used as a final value for a pipeline. Effectively it skips the rest of functions.
@@ -65,7 +65,7 @@ If for some reasons those cons are critical to you there is another option. Read
 
 # Answer: `gen()`
 
-[gen()](gen) is the second generation of wrappers. It supports everything supported by `fun()`.
+[gen()](./gen) is the second generation of wrappers. It supports everything supported by `fun()`.
 
 Why use it at all? As you can see above a function can produce multiple values (indicated by `many(values)`), but all of them should be in an array &rArr; should fit into memory. What if we want to produce trillions of huge data items? `gen()` doesn't have to keep more than one item in memory so potentially it has no memory size limitations.
 
