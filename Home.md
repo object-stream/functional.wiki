@@ -20,9 +20,12 @@ Various functional data processors can be trivially implemented: filters, maps, 
     * used in `take`-like filters.
   * [many()](./many()) &mdash; produce multiple values at once.
     * usually not used in generator functions.
+    * Companions: `isMany()`, `getManyValues()`.
   * [finalValue()](./finalValue()) &mdash; produce a final value and skip the rest.
     * used to implement [Maybe](https://en.wikipedia.org/wiki/Monad_(functional_programming)#An_example:_Maybe)-like processing.
+    * Companions: `isFinalValue()`, `getFinalValue()`.
   * [flushable()](./flushable()) &mdash; used to implement functions with an internal state, which should be "flushed" when a stream has ended.
+    * Companions: `isFlushable()`.
 
 # Installation
 
