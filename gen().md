@@ -86,11 +86,13 @@ The resulting function is an asynchronous generator function, which takes a valu
 
 All resulting functions are automatically marked with [flushable()](./flushable()) as "flushable".
 
-## Implementation details
+## Implementation notes
 
 Internally this function is implemented using `gen.next()`.
 
-# `gen.next(value, fns, index)`
+# Static properties
+
+## `gen.next(value, fns, index)`
 
 This is the workhorse of the module. It takes the following arguments:
 
@@ -100,11 +102,11 @@ This is the workhorse of the module. It takes the following arguments:
 
 `next()` returns an asynchronous generator function.
 
-## Implementation details
+### Implementation notes
 
 `gen()` is implemented using `gen.next()`.
 
-# Additional properties
+## Additional properties
 
 The following properties are imported from [defs](./defs) module:
 
