@@ -118,9 +118,38 @@ The resulting function is an asynchronous function, which takes a value and yiel
 
 All resulting functions are automatically marked with [flushable()](./flushable()) as "flushable".
 
+The resulting function can return one of three values:
+
+* `none` if no values were produced.
+* an object, which wraps many (&ge; 2) values. In this case `isMany(value)` returns a truthy value and the underlying array can be retrieved with `getManyValues(value)`.
+* otherwise, it is a singular value which was returned by a pipeline.
+
+## Implementation notes
+
+Internally this function accumulates multiple values using an array. It means that they all should fit in memory.
+
+Alternatives:
+
+* `fun.asArray()` &mdash; similar to `fun()`, but always returns an array. For example, it returns an empty array for no values. A uniform return type simplifies processing results.
+* `fun.next()` &mdash; does not have a requirement to keep things in memory.
+* [gen()](./gen()) &mdash; sidesteps almost all issues producing values as a generator. This option requires Node &ge; 10.
+
 # `fun.asArray(...fns)`
 
+It is similar to `fun()`, but it always returns an array of produced values. For example, it returns an empty array for no values. Otherwise, it works the same and has the same requirements.
+
+Internally `fun()` is based on `fun.asArray()`.
+
 # `fun.collect(collect, fns)`
+
+This function takes two arguments and returns an asynchronous function just like `fun()` and `fun.asArray()`. In fact, they all based on this function.
+
+The arguments:
+
+* `collect(value)` &mdash; a function, which takes a produced value.
+* `fns` &mdash; an array of functions. See the corresponding argument of `fun()` for more details.
+
+The returned function satisfies all conditions mentioned in `fun()` and `fun.asArray()`.
 
 # `fun.next(value, fns, index, collect)`
 
