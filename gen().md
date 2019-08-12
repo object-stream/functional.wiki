@@ -71,6 +71,8 @@ If a function wants to:
   * Example: process a special value, like `null`.
 * Produce many values at once: wrap an array of values using [many()](./many()).
   * Generators do not use this feature. They simply yield multiple values.
+* Stop a pipeline: it should return [stop](./stop) value.
+  * Similar to `none` described above but stops all further processing.
 
 A function can request to be called with a special value [none](./none), when the data processing is finished.
 This feature is used to do final calculations, free buffers, and so on. Typically it is used for functions with an internal state. Alternatively, it is possible to supply two functions: one for regular processing and the other one for a finalizing. Usually both of them are done with [flushable()](./flushable()).
@@ -84,6 +86,10 @@ The resulting function is an asynchronous generator function, which takes a valu
 
 All resulting functions are automatically marked with [flushable()](./flushable()) as "flushable".
 
+## Implementation details
+
+Internally this function is implemented using `gen.next()`.
+
 # `gen.next(value, fns, index)`
 
 This is the workhorse of the module. It takes the following arguments:
@@ -93,6 +99,10 @@ This is the workhorse of the module. It takes the following arguments:
 * `index` &mdash; a non-negative integer value, which serves an index in `fns` to start the processing from. Usually, it is used for recursive calls, while users start processing from `0`.
 
 `next()` returns an asynchronous generator function.
+
+## Implementation details
+
+`gen()` is implemented using `gen.next()`.
 
 # Additional properties
 
