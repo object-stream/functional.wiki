@@ -134,11 +134,17 @@ Alternatives:
 * `fun.next()` &mdash; does not have a requirement to keep things in memory.
 * [gen()](./gen()) &mdash; sidesteps almost all issues producing values as a generator. This option requires Node &ge; 10.
 
+Internally `fun()` is based on `fun.asArray()`, which, in turn, is based on `fun.collect()`, which, in turn, is based on `fun.next()`.
+
 # `fun.asArray(...fns)`
 
 It is similar to `fun()`, but it always returns an array of produced values. For example, it returns an empty array for no values. Otherwise, it works the same and has the same requirements.
 
-Internally `fun()` is based on `fun.asArray()`.
+## Implementation notes
+
+Internally `fun.asArray()` is based on `fun.collect()`, which, in turn, is based on `fun.next()`.
+
+`fun()` is based in `fun.asArray()`.
 
 # `fun.collect(collect, fns)`
 
@@ -151,6 +157,12 @@ The arguments:
 
 The returned function satisfies all conditions mentioned in `fun()` and `fun.asArray()`.
 
+## Implementation notes
+
+Internally `fun.collect()` is based on `fun.next()`.
+
+`fun.asArray()` is based in `fun.collect()`. `fun()` is based on `fun.asArray()`.
+
 # `fun.next(value, fns, index, collect)`
 
 This is the workhorse of the module. It takes the following arguments:
@@ -161,6 +173,10 @@ This is the workhorse of the module. It takes the following arguments:
 * `collect(value)` &mdash; a function, which is called for every produced value. It can be used to accumulate results or pipe them directly to other facilities, like streams.
 
 `next()` returns nothing.
+
+## Implementation notes
+
+`fun.collect()` is based on `fun.next()`. `fun.asArray()` is based in `fun.collect()`. `fun()` is based on `fun.asArray()`.
 
 # Additional properties
 
