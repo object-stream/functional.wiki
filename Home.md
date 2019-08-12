@@ -15,6 +15,7 @@ Various functional data processors can be trivially implemented: filters, maps, 
   * [fold()](./Utility:-fold()), [scan()](./Utility:-scan()), [reduce()](./Utility:-reduce()) &mdash; combine stream values with an accumulator.
 * Implementing your own pipelines:
   * [none](./none) &mdash; produce no value.
+    * usually not used in generator functions.
   * [stop](./stop) &mdash; produce no value and stop a pipeline.
     * used in `take`-like filters.
   * [many()](./many()) &mdash; produce multiple values at once.
