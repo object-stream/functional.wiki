@@ -13,7 +13,7 @@ const pipe = fun(
   record => record.parentId,
   async function* (parentId) {
     const children = await getChildren(parentId);
-    for (let child of children) {
+    for (const child of children) {
       yield getRecord(child.id);
     }
   }
@@ -21,7 +21,7 @@ const pipe = fun(
 
 // possible use of the pipe
 (async () => {
-  for (let value of [1, 2, 3]) {
+  for (const value of [1, 2, 3]) {
     const result = await pipe(value);
     if (isMany(result)) {
       for (const record of getManyValues(result)) {
@@ -29,6 +29,31 @@ const pipe = fun(
       }
     } else if (result !== none) {
       await writeToFile(result);
+    }
+  }
+})();
+```
+
+More uniform use of a pipe:
+
+```js
+// using async and generators
+const pipe = fun.asArray(
+  async id => await getRecord(id),
+  record => record.parentId,
+  async function* (parentId) {
+    const children = await getChildren(parentId);
+    for (const child of children) {
+      yield getRecord(child.id);
+    }
+  }
+);
+
+// possible use of the pipe
+(async () => {
+  for (const value of [1, 2, 3]) {
+    for (const record of await pipe(value)) {
+      await writeToFile(record);
     }
   }
 })();
@@ -92,6 +117,10 @@ The resulting function is an asynchronous function, which takes a value and yiel
   * After the flush cycle, no more data processing is allowed.
 
 All resulting functions are automatically marked with [flushable()](./flushable()) as "flushable".
+
+# `fun.asArray(...fns)`
+
+# `fun.collect(collect, fns)`
 
 # `fun.next(value, fns, index, collect)`
 
