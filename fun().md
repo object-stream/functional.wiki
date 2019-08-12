@@ -136,7 +136,7 @@ Alternatives:
 
 Internally `fun()` is based on `fun.asArray()`, which, in turn, is based on `fun.collect()`, which, in turn, is based on `fun.next()`.
 
-# Statis properties
+# Static properties
 
 ## `fun.asArray(...fns)`
 
