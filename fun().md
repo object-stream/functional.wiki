@@ -136,11 +136,13 @@ Alternatives:
 
 Internally `fun()` is based on `fun.asArray()`, which, in turn, is based on `fun.collect()`, which, in turn, is based on `fun.next()`.
 
-# `fun.asArray(...fns)`
+# Statis properties
+
+## `fun.asArray(...fns)`
 
 It is similar to `fun()`, but it always returns an array of produced values. For example, it returns an empty array for no values. Otherwise, it works the same and has the same requirements for its arguments.
 
-## Implementation notes
+### Implementation notes
 
 Internally this function accumulates multiple values using an array. It means that they all should fit in memory.
 
@@ -148,7 +150,7 @@ Internally `fun.asArray()` is based on `fun.collect()`, which, in turn, is based
 
 `fun()` is based in `fun.asArray()`.
 
-# `fun.collect(collect, fns)`
+## `fun.collect(collect, fns)`
 
 This function takes two arguments and returns an asynchronous function just like `fun()` and `fun.asArray()`.
 
@@ -159,13 +161,13 @@ The arguments:
 
 The returned function satisfies all conditions mentioned in `fun()` and `fun.asArray()`.
 
-## Implementation notes
+### Implementation notes
 
 Internally `fun.collect()` is based on `fun.next()`.
 
 `fun.asArray()` is based in `fun.collect()`. `fun()` is based on `fun.asArray()`.
 
-# `fun.next(value, fns, index, collect)`
+## `fun.next(value, fns, index, collect)`
 
 This is the workhorse of the module. It takes the following arguments:
 
@@ -176,11 +178,11 @@ This is the workhorse of the module. It takes the following arguments:
 
 `next()` returns nothing.
 
-## Implementation notes
+### Implementation notes
 
 `fun.collect()` is based on `fun.next()`. `fun.asArray()` is based in `fun.collect()`. `fun()` is based on `fun.asArray()`.
 
-# Additional properties
+## Additional properties
 
 The following properties are imported from [defs](./defs) module:
 
