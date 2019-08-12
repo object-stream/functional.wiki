@@ -138,9 +138,11 @@ Internally `fun()` is based on `fun.asArray()`, which, in turn, is based on `fun
 
 # `fun.asArray(...fns)`
 
-It is similar to `fun()`, but it always returns an array of produced values. For example, it returns an empty array for no values. Otherwise, it works the same and has the same requirements.
+It is similar to `fun()`, but it always returns an array of produced values. For example, it returns an empty array for no values. Otherwise, it works the same and has the same requirements for its arguments.
 
 ## Implementation notes
+
+Internally this function accumulates multiple values using an array. It means that they all should fit in memory.
 
 Internally `fun.asArray()` is based on `fun.collect()`, which, in turn, is based on `fun.next()`.
 
@@ -148,7 +150,7 @@ Internally `fun.asArray()` is based on `fun.collect()`, which, in turn, is based
 
 # `fun.collect(collect, fns)`
 
-This function takes two arguments and returns an asynchronous function just like `fun()` and `fun.asArray()`. In fact, they all based on this function.
+This function takes two arguments and returns an asynchronous function just like `fun()` and `fun.asArray()`.
 
 The arguments:
 
