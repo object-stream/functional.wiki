@@ -3,6 +3,8 @@ This function takes a list of JavaScript functions (regular and/or asynchronous 
 Example:
 
 ```js
+const gen = require('@object-stream');
+
 // using async and generators
 const pipe = gen(
   async id => await getRecord(id),
@@ -84,4 +86,28 @@ All resulting functions are automatically marked with [flushable()](./flushable(
 
 # `gen.next(value, fns, index)`
 
+This is the workhorse of the module. It takes the following arguments:
+
+* `value` &mdash; any suitable value for a processing.
+* `fns` &mdash; an array of functions to pass `value` through. It can be any functions including asynchronous ones, generators, or asynchronous generators.
+* `index` &mdash; a non-negative integer value, which serves an index in `fns` to start the processing from. Usually, it is used for recursive calls, while users start processing from `0`.
+
+`next()` returns an asynchronous generator function.
+
 # Additional properties
+
+The following properties are imported from [defs](./defs) module:
+
+* `none`,
+* `final(value)`,
+* `isFinal(value)`,
+* `getFinalValue(value)`,
+* `many(array)`.
+* `isMany(value)`,
+* `getManyValues(value)`
+* `stop`
+* `Stop`
+* `flushable(fn)`
+* `isFlushable(fn, final)`
+
+Presently all these properties are documented in [defs](./defs).
