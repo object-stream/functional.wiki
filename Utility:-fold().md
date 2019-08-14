@@ -4,7 +4,7 @@ It is returned by `require('object-stream/functional/utils/fold')`.
 
 [reduce()](./Utility:-reduce()) is its alias.
 
-Check out its sister utilities: [scan()](./Utils:-scan()). API-wise it is a twin of `scan()`.
+Check out its sister utilities: [scan()](./Utility:-scan()). API-wise it is a twin of `scan()`.
 
 # Factory function: `fold(fn, initial)`
 
