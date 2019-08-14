@@ -64,27 +64,27 @@ All functions are connected in a pipeline, where a result from one function goes
 
 If a function wants to:
 
-* Produce no value: it should return [none](./none) value.
+* Produce no value: it should return [none](./defs#none) value.
   * Example: ignore a value.
   * Generators do not use this feature. They simply don't yield a value.
-* Produce a final value skipping the rest of the pipeline: wrap a value using [finalValue()](./finalValue()).
+* Produce a final value skipping the rest of the pipeline: wrap a value using [finalValue()](./defs#finalvaluevalue).
   * Example: process a special value, like `null`.
-* Produce many values at once: wrap an array of values using [many()](./many()).
+* Produce many values at once: wrap an array of values using [many()](./defs#manyvalues).
   * Generators do not use this feature. They simply yield multiple values.
-* Stop a pipeline: it should return [stop](./stop) value.
+* Stop a pipeline: it should return [stop](./defs#stop) value.
   * Similar to `none` described above but stops all further processing.
 
-A function can request to be called with a special value [none](./none), when the data processing is finished.
-This feature is used to do final calculations, free buffers, and so on. Typically it is used for functions with an internal state. Alternatively, it is possible to supply two functions: one for regular processing and the other one for a finalizing. Usually both of them are done with [flushable()](./flushable()).
+A function can request to be called with a special value [none](./defs#none), when the data processing is finished.
+This feature is used to do final calculations, free buffers, and so on. Typically it is used for functions with an internal state. Alternatively, it is possible to supply two functions: one for regular processing and the other one for a finalizing. Usually both of them are done with [flushable()](./defs#flushablewrite-final--null).
 
 The resulting function is an asynchronous generator function, which takes a value and yields zero or more values (see exceptions above):
 
 * If it is called with a regular value, it runs it through the pipeline producing the result.
-* If it is called with a special value [none](./none) it means that the processing is finished and we are entering the flush cycle.
-  * Every function, which is marked with [flushable()](./flushable()), will be called with `none`. It can produce results passed down the pipeline.
+* If it is called with a special value [none](./defs#none) it means that the processing is finished and we are entering the flush cycle.
+  * Every function, which is marked with [flushable()](./defs#flushablewrite-final--null), will be called with `none`. It can produce results passed down the pipeline.
   * After the flush cycle, no more data processing is allowed.
 
-All resulting functions are automatically marked with [flushable()](./flushable()) as "flushable".
+All resulting functions are automatically marked with [flushable()](./defs#flushablewrite-final--null) as "flushable".
 
 ## Implementation notes
 
