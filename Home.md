@@ -13,19 +13,19 @@ Various functional data processors can be trivially implemented: filters, maps, 
   * [take()](./Utility:-take()), [takeWithSkip()](./Utility:-takeWithSkip()), [takeWhile()](./Utility:-takeWhile()) &mdash; take items from a stream for processing.
   * [skip()](./Utility:-skip()), [skipWhile()](./Utility:-skipWhile()) &mdash; skip items from a stream.
   * [fold()](./Utility:-fold()), [scan()](./Utility:-scan()), [reduce()](./Utility:-reduce()) &mdash; combine stream values with an accumulator.
-* Implementing your own pipelines:
-  * [none](./none) &mdash; produce no value.
+* Implementing your own pipelines (see [defs](./defs) for more details):
+  * [none](./defs#none) &mdash; produce no value.
     * usually not used in generator functions.
-  * [stop](./stop) &mdash; produce no value and stop a pipeline.
+  * [stop](./defs#stop) &mdash; produce no value and stop a pipeline.
     * used in `take`-like filters.
-  * [many()](./many()) &mdash; produce multiple values at once.
+  * [many()](./defs#manyvalues) &mdash; produce multiple values at once.
     * usually not used in generator functions.
-    * Companions: `isMany()`, `getManyValues()`.
-  * [finalValue()](./finalValue()) &mdash; produce a final value and skip the rest.
+    * Companions: [isMany()](./defs#ismanyvalue), [getManyValues()](./defs#getmanyvaluesvalue).
+  * [finalValue()](./defs#finalvaluevalue) &mdash; produce a final value and skip the rest.
     * used to implement [Maybe](https://en.wikipedia.org/wiki/Monad_(functional_programming)#An_example:_Maybe)-like processing.
-    * Companions: `isFinalValue()`, `getFinalValue()`.
-  * [flushable()](./flushable()) &mdash; used to implement functions with an internal state, which should be "flushed" when a stream has ended.
-    * Companions: `isFlushable()`.
+    * Companions: [isFinalValue()](./defs#isfinalvaluevalue), [getFinalValue()](./defs#getfinalvaluevalue).
+  * [flushable()](./defs#flushablewrite-final--null) &mdash; used to implement functions with an internal state, which should be "flushed" when a stream has ended.
+    * Companions: [isFlushable()](./defs#isflushablefn).
 
 # Installation
 
