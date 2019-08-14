@@ -2,7 +2,7 @@
 
 It is returned by `require('object-stream/functional/utils/fold')` and it is based on [Transform](https://nodejs.org/api/stream.html#stream_class_stream_transform).
 
-[reduce()](./Utils:-reduce()) is its alias.
+[reduce()](./Utility:-reduce()) is its alias.
 
 Check out its sister utilities: [scan()](./Utils:-scan()). API-wise it is a twin of `scan()`.
 
