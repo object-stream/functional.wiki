@@ -18,6 +18,7 @@ Various functional data processors can be trivially implemented: filters, maps, 
     * usually not used in generator functions.
   * [stop](./defs#stop) &mdash; produce no value and stop a pipeline.
     * used in `take`-like filters.
+    * Companions: [Stop](./defs#stop-1).
   * [many()](./defs#manyvalues) &mdash; produce multiple values at once.
     * usually not used in generator functions.
     * Companions: [isMany()](./defs#ismanyvalue), [getManyValues()](./defs#getmanyvaluesvalue).
