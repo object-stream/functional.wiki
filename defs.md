@@ -177,7 +177,7 @@ Internal implementation:
 const getFinalValue = value => value.value;
 ```
 
-## `isMany(values)`
+## `isMany(value)`
 
 This function returns a truthy value if its argument is a list of values wrapped by `many()` or a falsy value otherwise.
 
