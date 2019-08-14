@@ -195,7 +195,7 @@ The following properties are imported from [defs](./defs) module:
 * `getManyValues(value)`
 * `stop`
 * `Stop`
-* `flushable(fn)`
-* `isFlushable(fn, final)`
+* `flushable(fn, final)`
+* `isFlushable(fn)`
 
 Presently all these properties are documented in [defs](./defs).
