@@ -14,7 +14,7 @@ It takes two arguments and returns [none](./defs#none) while accumulating a valu
   * `acc` &mdash; an accumulated value so far.
   * `value` &mdash; new value from a stream.
 
-  Its return value should be a new accumulator object.
+  It returns a new accumulator object.
 
 * `initial` &mdash; an initial value of the accumulator.
 
