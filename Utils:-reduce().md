@@ -1,1 +1,1 @@
-[reduce()](./Utils:-reduce()) is an alias of [fold()](./Utils:-fold()).
+`reduce()` is an alias of [fold()](./Utils:-fold()).
