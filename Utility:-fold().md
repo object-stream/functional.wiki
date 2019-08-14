@@ -1,6 +1,6 @@
 `fold()` takes and combines values using a reduce function supplied by a user. When a stream is ended, `fold()` passes through a single value: the last value of an accumulator. The functionality is similar to [Array.prototype.reduce()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce).
 
-It is returned by `require('object-stream/functional/utils/fold')` and it is based on [Transform](https://nodejs.org/api/stream.html#stream_class_stream_transform).
+It is returned by `require('object-stream/functional/utils/fold')`.
 
 [reduce()](./Utility:-reduce()) is its alias.
 
