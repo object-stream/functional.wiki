@@ -1,1 +1,0 @@
-`reduce()` is an alias of [fold()](./Utils:-fold()).
