@@ -6,7 +6,7 @@ It is returned by `require('object-stream/functional/utils/fold')`.
 
 Check out its sister utilities: [scan()](./Utility:-scan()). API-wise it is a twin of `scan()`.
 
-# Factory function: `fold(fn, initial)`
+# `fold(fn, initial)`
 
 It takes two arguments and returns [none](./defs#none) while accumulating a value, and an accumulated result when a stream is finished:
 
