@@ -40,6 +40,8 @@ Internally it is defined as a named symbol:
 const stop = Symbol.for('object-stream.stop');
 ```
 
+Usually when pipeline implementations encounter this symbol they throw `Stop` exception defined below. Your code can watch for it to bail out of iterations earlier.
+
 ## `finalValue(value)`
 
 This function produces a simple wrapper for a value, which indicates that no further processing is required. The rest of the pipeline is ignored and the value is returned as a result. Usually, it is used to process some special values to avoid unnecessary processing:
@@ -129,9 +131,80 @@ const finalSum = () => acc;
 const pipe = gen(flushable(sum, finalSum));
 ```
 
+Internally it is implemented using a named symbol:
+
+```js
+const flushSymbol = Symbol.for('object-stream.flush');
+
+const flushable = (write, final = null) => {
+  const fn = final ? value => (value === none ? final() : write(value)) : write;
+  fn[flushSymbol] = 1;
+  return fn;
+};
+```
+
 # Implementor-facing definitions
 
 ## `Stop`
+
+`Stop` is an exception constructor based on `Error`. It can be thrown when a pipeline encounters `stop` (described above), which can be used in implementing `take()`-like filters. User's code can take advantage of it to bail out of iterations early.
+
+Internal implementation:
+
+```js
+class Stop extends Error {}
+```
+
 ## `isFinalValue(value)`
+
+This function returns a truthy value if its argument is a final value wrapped by `finalValue()` or a falsy value otherwise.
+
+Internal implementation:
+
+```js
+const isFinalValue = o => o && o[finalSymbol] === 1;
+```
+
+## `getFinalValue(value)`
+
+This function returns a value, which was wrapped by `finalValue()`.
+
+Before calling this function make sure that its argument was created by `finalValue()`. One way to do it is to check with `isFinalValue()`.
+
+Internal implementation:
+
+```js
+const getFinalValue = value => value.value;
+```
+
 ## `isMany(values)`
+
+This function returns a truthy value if its argument is a list of values wrapped by `many()` or a falsy value otherwise.
+
+Internal implementation:
+
+```js
+const isMany = o => o && o[manySymbol] === 1;
+```
+
+## `getManyValues(value)`
+
+This function returns an array, which was wrapped by `many()`.
+
+Before calling this function make sure that its argument was created by `many()`. One way to do it is to check with `isMany()`.
+
+Internal implementation:
+
+```js
+const getManyValues = value => value.values;
+```
+
 ## `isFlushable(fn)`
+
+This function returns a truthy value if its argument is a function wrapped by `flushable()` or a falsy value otherwise. When it is truthy it means that the function accepts `none` as a value to indicate that a pipe is finished processing values.
+
+Internal implementation:
+
+```js
+const isFlushable = fn => fn && fn[flushSymbol] === 1;
+```
