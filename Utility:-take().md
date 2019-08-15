@@ -7,7 +7,7 @@ It is returned by `require('object-stream/functional/utils/take')`.
 The function takes one or two arguments and returned a passed value or `finalValue`.
 
 * `n` &mdash; a positive integer, which indicates how many values from the beginning on stream to take. All other values are going to be rejected.
-* `finalValue` &mdash; an arbitrary object, which indicates a rejected value. By default it is [stop](./defs#stop), which terminates a pipeline by throwing [Stop](./defs#stop-1) exception. The other popular choice is [none](./defs#none) to produce no values for rejected stream values.
+* `finalValue` &mdash; an arbitrary object, which indicates a rejected value. The default: [none](./defs#none) to produce no values for rejected stream values. The other popular choice is [stop](./defs#stop), which terminates a pipeline by throwing [Stop](./defs#stop-1) exception. This option is useful to terminate potentially infinite streams when we sampled all required values.
 
 # Examples
 
