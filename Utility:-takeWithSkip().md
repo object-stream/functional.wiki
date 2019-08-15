@@ -8,7 +8,7 @@ The function takes from one to three arguments and returned a passed value, [non
 
 * `n` &mdash; a positive integer, which indicates how many values to take. All other values are going to be rejected.
 * `skip` &mdash; a non-negative integer, which indicates how many values to skip from the beginning of stream. All skipped values will produce no values (see [none](./defs#none)). The default: 0.
-* `finalValue` &mdash; an arbitrary object, which indicates a rejected value. By default it is [stop](./defs#stop), which terminates a pipeline by throwing [Stop](./defs#stop-1) exception. The other popular choice is [none](./defs#none) to produce no values for rejected stream values.
+* `finalValue` &mdash; an arbitrary object, which indicates a rejected value. The default: [none](./defs#none) to produce no values for rejected stream values. The other popular choice is [stop](./defs#stop), which terminates a pipeline by throwing [Stop](./defs#stop-1) exception. This option is useful to terminate potentially infinite streams when we sampled all required values.
 
 # Examples
 
