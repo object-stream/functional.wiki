@@ -7,7 +7,7 @@ It is returned by `require('object-stream/functional/utils/takeWithSkip')`.
 The function takes from one to three arguments and returned a passed value, [none](./defs#none) for skipped values or `finalValue` for rejected values after the taken series.
 
 * `n` &mdash; a positive integer, which indicates how many values to take. All other values are going to be rejected.
-* `skip` &mdash; a non-negative integer, which indicates how many values to skip from the beginning of stream. All skipped values will produce no values (see [none](./defs#none)).
+* `skip` &mdash; a non-negative integer, which indicates how many values to skip from the beginning of stream. All skipped values will produce no values (see [none](./defs#none)). The default: 0.
 * `finalValue` &mdash; an arbitrary object, which indicates a rejected value. By default it is [stop](./defs#stop), which terminates a pipeline by throwing [Stop](./defs#stop-1) exception. The other popular choice is [none](./defs#none) to produce no values for rejected stream values.
 
 # Examples
