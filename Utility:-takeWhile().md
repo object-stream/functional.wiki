@@ -2,7 +2,7 @@
 
 It is returned by `require('object-stream/functional/utils/takeWhile')`.
 
-# `takeWhile(fn [, finalValue = stop])`
+# `takeWhile(fn [, finalValue = none])`
 
 The function takes one or two arguments and returned a passed value or `finalValue`.
 
