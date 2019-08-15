@@ -2,7 +2,7 @@
 
 It is returned by `require('object-stream/functional/utils/takeWithSkip')`.
 
-# `takeWithSkip(n [, skip = 0 [, finalValue = stop]])`
+# `takeWithSkip(n [, skip = 0 [, finalValue = none]])`
 
 The function takes from one to three arguments and returned a passed value, [none](./defs#none) for skipped values or `finalValue` for rejected values after the taken series.
 
