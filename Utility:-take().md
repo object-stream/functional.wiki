@@ -2,7 +2,7 @@
 
 It is returned by `require('object-stream/functional/utils/take')`.
 
-# `take(n [, finalValue = stop])`
+# `take(n [, finalValue = none])`
 
 The function takes one or two arguments and returned a passed value or `finalValue`.
 
