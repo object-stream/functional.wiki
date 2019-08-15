@@ -1,1 +1,25 @@
-TBD
+`take()` takes a given number of items from a stream.
+
+It is returned by `require('object-stream/functional/utils/take')`.
+
+# `take(n [, finalValue = stop])`
+
+The function takes one or two arguments and returned a passed value or `finalValue`.
+
+* `n` &mdash; a positive integer, which indicates how many values from the begging on stream to take. All other values are going to be rejected.
+* `finalValue` &mdash; an arbitrary object, which indicates a rejected value. By default it is [stop](./defs#stop), which terminates a pipeline by throwing [Stop](./defs#stop-1) exception. The other popular choice is [none](./defs#none) to produce no values for rejected stream values.
+
+# Examples
+
+```js
+const comp = require('object-stream/functional');
+const take = require('object-stream/functional/utils/take');
+
+// take 3 items
+const pipeline = comp(
+  take(3),
+  x => x * x
+);
+// input:  1, 2, 3, 4, 5
+// output: 1, 4, 9
+```
