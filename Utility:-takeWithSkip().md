@@ -23,4 +23,16 @@ const pipeline = comp(
 );
 // input:  1, 2, 3, 4, 5
 // output: 4, 9
+
+// less performant version:
+const take = require('object-stream/functional/utils/take');
+const skip = require('object-stream/functional/utils/skip');
+// skip 1 item, take next 2
+const pipeline = comp(
+  skip(1),
+  take(2),
+  x => x * x
+);
+// input:  1, 2, 3, 4, 5
+// output: 4, 9
 ```
