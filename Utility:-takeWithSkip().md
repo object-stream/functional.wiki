@@ -12,7 +12,7 @@ The function takes from one to three arguments and returned a passed value, [non
   * [none](./defs#none) to produce no values for rejected stream values. 
   * [stop](./defs#stop), which terminates a pipeline by throwing [Stop](./defs#stop-1) exception. This option is useful to terminate potentially infinite streams when we sampled all required values.
 
-  The default: `stop`.
+  The default: `none`.
 
 # Examples
 
