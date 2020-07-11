@@ -2,12 +2,16 @@
 
 It is returned by `require('object-stream/functional/utils/takeWhile')`.
 
-# `takeWhile(fn [, finalValue = none])`
+# `takeWhile(fn [, finalValue])`
 
 The function takes one or two arguments and returned a passed value or `finalValue`.
 
 * `fn` &mdash; a function or an asynchronous function, which takes a value as an argument and returns a truthy or falsy value. As soon as the first falsy value is returned all stream values will be ignored unconditionally.
-* `finalValue` &mdash; an arbitrary object, which indicates a rejected value. The default: [none](./defs#none) to produce no values for rejected stream values. The other popular choice is [stop](./defs#stop), which terminates a pipeline by throwing [Stop](./defs#stop-1) exception. This option is useful to terminate potentially infinite streams when we sampled all required values.
+* `finalValue` &mdash; an arbitrary object, which indicates a rejected value. Two popular values are:
+  * [none](./defs#none) to produce no values for rejected stream values. 
+  * [stop](./defs#stop), which terminates a pipeline by throwing [Stop](./defs#stop-1) exception. This option is useful to terminate potentially infinite streams when we sampled all required values.
+
+  The default: `stop`.
 
 # Examples
 
