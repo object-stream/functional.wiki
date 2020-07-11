@@ -2,13 +2,17 @@
 
 It is returned by `require('object-stream/functional/utils/takeWithSkip')`.
 
-# `takeWithSkip(n [, skip = 0 [, finalValue = none]])`
+# `takeWithSkip(n [, skip [, finalValue]])`
 
 The function takes from one to three arguments and returned a passed value, [none](./defs#none) for skipped values or `finalValue` for rejected values after the taken series.
 
 * `n` &mdash; a positive integer, which indicates how many values to take. All other values are going to be rejected.
 * `skip` &mdash; a non-negative integer, which indicates how many values to skip from the beginning of stream. All skipped values will produce no values (see [none](./defs#none)). The default: 0.
-* `finalValue` &mdash; an arbitrary object, which indicates a rejected value. The default: [none](./defs#none) to produce no values for rejected stream values. The other popular choice is [stop](./defs#stop), which terminates a pipeline by throwing [Stop](./defs#stop-1) exception. This option is useful to terminate potentially infinite streams when we sampled all required values.
+* `finalValue` &mdash; an arbitrary object, which indicates a rejected value. Two popular values are:
+  * [none](./defs#none) to produce no values for rejected stream values. 
+  * [stop](./defs#stop), which terminates a pipeline by throwing [Stop](./defs#stop-1) exception. This option is useful to terminate potentially infinite streams when we sampled all required values.
+
+  The default: `stop`.
 
 # Examples
 
